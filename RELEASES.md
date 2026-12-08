@@ -54,6 +54,7 @@ against an unpublished version will not install.
 
 ## npm Publishing
 
-The workflow publishes with `NPM_CONFIG_PROVENANCE=true`, so npm records provenance for the
-package. The `NPM_TOKEN` repository secret needs publish access before the first release PR is
-merged.
+The package publishes through npm trusted publishing: the `Release` workflow authenticates to
+npm with a short-lived OIDC token, and no npm token is stored in the repository. npm records
+provenance for each version. The package's trusted publisher on npmjs.com must name this
+repository and the `release.yml` workflow, with no environment.
